@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: engineering-lab
+  profiles:
+    default: dev
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  thymeleaf:
+    cache: true
+server:
+  port: ${SERVER_PORT}
+  address: ${SERVER_ADDRESS}
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+  compression:
+    enabled: true
+    mime-types: text/html,text/plain,text/css,application/json,application/javascript
+  tomcat:
+    threads:
+      max: 15
+      min-spare: 2
+    max-connections: 100
+lab:
+  gallery:
+    root: ${LAB_GALLERY_ROOT:./sample-media}
+    thumb-cache: ${LAB_THUMB_CACHE:./.thumbs}
+  system:
+    storage-root: ${lab.gallery.root}

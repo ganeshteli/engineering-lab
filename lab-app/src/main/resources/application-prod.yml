@@ -1,0 +1,11 @@
+spring:
+  thymeleaf:
+    cache: true
+lab:
+  gallery:
+    root: ${LAB_GALLERY_ROOT}
+    thumb-cache: ${LAB_THUMB_CACHE}
+  security:
+    username: ${LAB_USERNAME}
+    password-hash: ${LAB_PASSWORD_HASH:}
+    remember-me-key: ${LAB_REMEMBER_ME_KEY:}

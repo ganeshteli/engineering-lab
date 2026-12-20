@@ -1,0 +1,64 @@
+<section xmlns:th="http://www.thymeleaf.org" th:fragment="listing" id="gallery-content" class="gallery-page">
+  <div class="page-heading gallery-heading">
+    <p class="eyebrow">READ-ONLY LIBRARY</p><h1>Gallery &amp; Files</h1>
+    <p>Browse your synced media. Original files are never modified.</p>
+  </div>
+  <div class="gallery-toolbar">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <th:block th:each="crumb, iter : ${breadcrumbs}">
+        <span aria-hidden="true" th:if="${!iter.first}">/</span>
+        <a th:if="${!iter.last}" th:href="@{/gallery(path=${crumb.path})}"
+           th:hx-get="@{/gallery(path=${crumb.path})}" hx-target="#gallery-content" hx-swap="outerHTML" hx-push-url="true"
+           th:text="${crumb.name}">Folder</a>
+        <strong th:if="${iter.last}" th:text="${crumb.name}">Current</strong>
+      </th:block>
+    </nav>
+    <span class="item-count" th:text="${itemCount} + ' items'">0 items</span>
+  </div>
+  <div th:if="${#lists.isEmpty(entries)}" class="empty-gallery">
+    <span class="empty-icon">◫</span><h2>This folder is empty</h2><p>Synced files will appear here.</p>
+  </div>
+  <div th:if="${!#lists.isEmpty(entries)}" class="gallery-content">
+    <section th:if="${#lists.contains(entries.![directory], true)}" class="folder-section">
+      <h2 class="subheading">Folders</h2>
+      <div class="folder-grid">
+        <a class="folder-card" th:each="entry : ${entries}" th:if="${entry.directory}"
+           th:href="@{/gallery(path=${entry.relativePath})}"
+           th:hx-get="@{/gallery(path=${entry.relativePath})}" hx-target="#gallery-content" hx-swap="outerHTML" hx-push-url="true">
+          <span class="folder-icon">▰</span><span class="folder-name" th:text="${entry.name}">Folder</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <section th:if="${#lists.contains(entries.![mediaKind], 'image') or #lists.contains(entries.![mediaKind], 'video')}" class="media-section">
+      <h2 class="subheading">Photos &amp; videos</h2>
+      <div class="media-grid">
+        <article class="media-card" th:each="entry : ${entries}" th:if="${!entry.directory and entry.mediaKind != 'file'}">
+          <button th:if="${entry.mediaKind == 'image'}" class="media-preview image-preview" type="button"
+                  th:data-image-url="@{/gallery/view(path=${entry.relativePath})}" th:data-image-name="${entry.name}"
+                  th:aria-label="'Preview ' + ${entry.name}">
+            <img th:src="@{/gallery/thumb(path=${entry.relativePath})}" th:alt="${entry.name}" loading="lazy">
+            <span class="zoom-hint">View image</span>
+          </button>
+          <div th:if="${entry.mediaKind == 'video'}" class="video-preview">
+            <video controls preload="metadata" playsinline th:src="@{/gallery/video(path=${entry.relativePath})}">
+              Your browser cannot play this video.
+            </video>
+          </div>
+          <div class="media-caption"><span class="media-name" th:text="${entry.name}">file</span>
+            <a class="icon-link" th:href="@{/gallery/download(path=${entry.relativePath})}" th:aria-label="'Download ' + ${entry.name}">↓</a></div>
+        </article>
+      </div>
+    </section>
+    <section th:if="${#lists.contains(entries.![mediaKind], 'file')}" class="file-section">
+      <h2 class="subheading">Other files</h2>
+      <div class="file-list">
+        <article class="file-row" th:each="entry : ${entries}" th:if="${!entry.directory and entry.mediaKind == 'file'}">
+          <span class="file-icon">▤</span><span class="file-name" th:text="${entry.name}">Filename</span>
+          <span class="file-meta" th:text="${#numbers.formatDecimal(entry.sizeBytes / 1024.0, 1, 'COMMA', 1, 'POINT')} + ' KB'">0 KB</span>
+          <time class="file-meta" th:datetime="${entry.modified}" th:text="${formatDate.apply(entry.modified)}">Modified</time>
+          <a class="button button-quiet" th:href="@{/gallery/download(path=${entry.relativePath})}">Download</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>

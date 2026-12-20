@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Home', ~{::main})}">
+<main>
+  <section class="hero">
+    <p class="eyebrow">PERSONAL TOOLKIT <span class="status-dot"></span> ONLINE</p>
+    <h1>A calm place for your <span>engineering work.</span></h1>
+    <p class="hero-copy">Private system status and synced media, served locally from one lightweight application.</p>
+    <a class="button button-primary" th:href="${moduleLinks.isEmpty() ? '/gallery' : moduleLinks[0].href}">Open Gallery <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="section-heading">
+    <div><p class="eyebrow">LIVE OVERVIEW</p><h2>System status</h2></div>
+    <button class="button button-quiet" hx-get="/system/status" hx-target="#system-status" hx-swap="outerHTML">Refresh status</button>
+  </section>
+  <div id="system-status" th:replace="~{fragments/system-status :: status}"></div>
+  <section class="feature-row">
+    <article class="feature-card"><span class="feature-icon">▦</span><h3>Private gallery</h3><p>Browse synced photos, videos and files without changing your library.</p><a th:href="${moduleLinks.isEmpty() ? '/gallery' : moduleLinks[0].href}">Browse files <span aria-hidden="true">→</span></a></article>
+    <article class="feature-card"><span class="feature-icon">⌁</span><h3>Small footprint</h3><p>One Java process, bounded thumbnail decoding and streamed media delivery.</p><a th:href="@{/system}">View system details <span aria-hidden="true">→</span></a></article>
+  </section>
+</main>
+</html>

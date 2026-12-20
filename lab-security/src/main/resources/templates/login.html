@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Login · Engineering Lab</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell login-shell">
+  <section class="login-card" aria-labelledby="login-title">
+    <p class="eyebrow">Engineering Lab</p>
+    <h1 id="login-title">Sign in</h1>
+    <p th:if="${param.error}" class="login-message login-error">Invalid username or password.</p>
+    <p th:if="${param.logout}" class="login-message">You have been signed out.</p>
+    <p th:if="${param.locked}" class="login-message login-error">Too many attempts. Try again in 15 minutes.</p>
+    <form th:action="@{/login}" method="post">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <label class="remember-row"><input type="checkbox" name="remember-me"> Remember me for 14 days</label>
+      <button type="submit" class="button button-primary login-button">Sign in</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

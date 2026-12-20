@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Request error', ~{::main})}">
+<main class="empty-state"><p class="eyebrow" th:text="'ERROR ' + ${statusCode}">ERROR</p><h1>That request didn't work.</h1><p th:text="${message}">Please try again.</p><a class="button button-primary" th:href="@{/}">Back home</a></main>
+</html>

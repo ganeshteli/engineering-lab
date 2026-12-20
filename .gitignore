@@ -1,0 +1,7 @@
+**/target/
+.thumbs/
+*.log
+sample-media/*
+!sample-media/README.md
+.env
+!.env.example

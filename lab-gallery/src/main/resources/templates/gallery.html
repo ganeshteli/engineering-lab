@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Gallery', ~{::main})}">
+<main>
+  <div id="gallery-content" th:replace="~{fragments/gallery-listing :: listing}"></div>
+  <dialog id="image-modal" class="image-modal" aria-label="Image preview">
+    <button class="modal-close" type="button" aria-label="Close preview">×</button>
+    <img alt="Full-size image preview">
+    <p class="modal-caption"></p>
+  </dialog>
+  <script th:src="@{/gallery.js}" defer></script>
+</main>
+</html>
