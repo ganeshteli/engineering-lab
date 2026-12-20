@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Engineering Lab</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="landing-shell">
+  <section class="landing-card" aria-labelledby="landing-title">
+    <div class="landing-brand">
+      <span class="brand-mark">EL</span>
+      <span>Engineering Lab</span>
+    </div>
+    <p class="eyebrow" th:text="${ownerName != null and !#strings.isEmpty(ownerName)} ? |Personal workspace · ${ownerName}| : 'Personal workspace'">Personal workspace</p>
+    <h2 id="landing-title">Your private space for files and system tools.</h2>
+    <p class="landing-copy">Browse synced media, inspect the live system, and keep your local tools together in one lightweight application.</p>
+    <a class="button button-primary landing-signin" th:href="@{/login}">
+      <span>Sign In</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <div class="landing-features" aria-label="Available areas">
+      <article>
+        <span class="landing-feature-mark">01</span>
+        <div><strong>Gallery &amp; Files</strong><p>Photos, videos and documents</p></div>
+      </article>
+      <article>
+        <span class="landing-feature-mark">02</span>
+        <div><strong>System Status</strong><p>Live memory, storage and uptime</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

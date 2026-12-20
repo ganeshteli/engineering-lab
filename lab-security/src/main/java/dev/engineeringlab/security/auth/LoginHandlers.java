@@ -22,7 +22,7 @@ public class LoginHandlers implements AuthenticationSuccessHandler, Authenticati
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                                         Authentication authentication) throws IOException, ServletException {
         rateLimiter.recordSuccess(request);
-        response.sendRedirect("/");
+        response.sendRedirect("/gallery");
     }
 
     @Override

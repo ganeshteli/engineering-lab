@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -26,7 +27,17 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    UserDetailsService userDetailsService(LabSecurityProperties properties, PasswordEncoder passwordEncoder) {
+    UserDetailsService userDetailsService(LabSecurityProperties properties,
+                                          PasswordEncoder passwordEncoder,
+                                          Environment environment) {
+        if (java.util.Arrays.asList(environment.getActiveProfiles()).contains("prod")) {
+            if (properties.getPasswordHash() == null || properties.getPasswordHash().isBlank()) {
+                throw new IllegalStateException("LAB_PASSWORD_HASH must be set in the prod profile");
+            }
+            if (properties.getRememberMeKey() == null || properties.getRememberMeKey().isBlank()) {
+                throw new IllegalStateException("LAB_REMEMBER_ME_KEY must be set in the prod profile");
+            }
+        }
         return new InMemoryUserDetailsManager(
                 User.withUsername(properties.getUsername())
                         .password(properties.getPasswordHash())
@@ -46,7 +57,7 @@ public class SecurityConfiguration {
                 .requestCache(cache -> cache.requestCache(requestCache))
                 .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/css/**", "/js/**", "/favicon.ico", "/health").permitAll()
+                        .requestMatchers("/", "/login", "/css/**", "/js/**", "/favicon.ico", "/health").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")

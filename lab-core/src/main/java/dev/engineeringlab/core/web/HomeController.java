@@ -10,21 +10,26 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.beans.factory.annotation.Value;
 
 @Controller
 public class HomeController {
     private final SystemStatus status;
     private final List<ModuleNavigationLink> moduleLinks;
+    private final String ownerName;
 
-    public HomeController(SystemStatus status, List<ModuleNavigationLink> moduleLinks) {
+    public HomeController(SystemStatus status,
+                          List<ModuleNavigationLink> moduleLinks,
+                          @Value("${lab.app.owner-name:}") String ownerName) {
         this.status = status;
         this.moduleLinks = moduleLinks.stream().sorted(Comparator.comparingInt(ModuleNavigationLink::order)).toList();
+        this.ownerName = ownerName;
     }
 
     @GetMapping("/")
-    public String home(Model model) {
-        populate(model, "Home");
-        return "home";
+    public String landing(Model model) {
+        model.addAttribute("ownerName", ownerName);
+        return "landing";
     }
 
     @GetMapping("/system")

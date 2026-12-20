@@ -81,4 +81,4 @@ The `prod` profile reads `LAB_GALLERY_ROOT` and `LAB_THUMB_CACHE` exclusively fr
 - `lab-gallery`: path-safe file browser, serialized subsampled JPEG thumbnail generation, downloads, image preview, and range-aware video endpoint
 - `lab-app`: Spring Boot entry point, profiles, low-memory Tomcat settings, and the sole executable `lab-app/target/engineering-lab.jar`
 
-Runtime routes: `GET /`, `GET /system`, `GET /system/status`, `GET /health`, `GET /gallery?path=...`, `GET /gallery/thumb?path=...`, `GET /gallery/view?path=...`, `GET /gallery/download?path=...`, and `GET /gallery/video?path=...` (supports `Range`).
+Runtime routes: public `GET /`, `GET /login`, and `GET /health`; protected `GET /system`, `GET /system/status`, `GET /gallery?path=...`, `GET /gallery/thumb?path=...`, `GET /gallery/view?path=...`, `GET /gallery/download?path=...`, and `GET /gallery/video?path=...` (supports `Range`).

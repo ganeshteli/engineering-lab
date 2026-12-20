@@ -27,6 +27,8 @@ server:
       min-spare: 2
     max-connections: 100
 lab:
+  app:
+    owner-name: ${LAB_OWNER_NAME:}
   gallery:
     root: ${LAB_GALLERY_ROOT:./sample-media}
     thumb-cache: ${LAB_THUMB_CACHE:./.thumbs}
