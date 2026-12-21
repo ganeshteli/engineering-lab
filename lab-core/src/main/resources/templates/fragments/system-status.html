@@ -1,7 +1,0 @@
-<div xmlns:th="http://www.thymeleaf.org" th:fragment="status" id="system-status" class="metric-grid"
-     hx-get="/system/status" hx-trigger="every 30s" hx-swap="outerHTML">
-  <article class="metric-card"><span class="metric-label">JVM heap used</span><strong th:text="${#numbers.formatDecimal(status.heapUsedBytes / 1048576.0, 1, 'COMMA', 1, 'POINT')} + ' MB'">0 MB</strong><small th:text="'of ' + ${#numbers.formatDecimal(status.heapMaxBytes / 1048576.0, 1, 'COMMA', 1, 'POINT')} + ' MB max'">max</small></article>
-  <article class="metric-card"><span class="metric-label">Uptime</span><strong th:text="${status.uptimeText}">0h</strong><small>Since process start</small></article>
-  <article class="metric-card"><span class="metric-label">Processors</span><strong th:text="${status.processors}">1</strong><small>Available to JVM</small></article>
-  <article class="metric-card"><span class="metric-label">Storage free</span><strong th:text="${status.diskFreeBytes < 0 ? 'Unavailable' : #numbers.formatDecimal(status.diskFreeBytes / 1073741824.0, 1, 'COMMA', 2, 'POINT') + ' GB'}">—</strong><small th:text="${status.storageRoot}">storage root</small></article>
-</div>

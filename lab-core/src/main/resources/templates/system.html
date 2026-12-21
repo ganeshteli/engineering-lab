@@ -1,9 +1,0 @@
-<!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: page('System', ~{::main})}">
-<main>
-  <div class="page-heading"><p class="eyebrow">RUNTIME</p><h1>System status</h1><p>Live resource details for this application process and its media storage.</p></div>
-  <section class="section-heading"><h2>Runtime metrics</h2><button class="button button-quiet" hx-get="/system/status" hx-target="#system-status" hx-swap="outerHTML">Refresh</button></section>
-  <div id="system-status" th:replace="~{fragments/system-status :: status}"></div>
-</main>
-</html>

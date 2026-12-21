@@ -34,3 +34,21 @@ lab:
     thumb-cache: ${LAB_THUMB_CACHE:./.thumbs}
   system:
     storage-root: ${lab.gallery.root}
+  device-health:
+    alerts:
+      battery-temperature-warning-celsius: ${DEVICE_HEALTH_BATTERY_TEMP_WARNING_C:40}
+      battery-temperature-critical-celsius: ${DEVICE_HEALTH_BATTERY_TEMP_CRITICAL_C:45}
+      ram-available-warning-percent: ${DEVICE_HEALTH_RAM_AVAILABLE_WARNING_PERCENT:15}
+      ram-available-critical-percent: ${DEVICE_HEALTH_RAM_AVAILABLE_CRITICAL_PERCENT:10}
+      jvm-heap-warning-percent: ${DEVICE_HEALTH_JVM_HEAP_WARNING_PERCENT:75}
+      jvm-heap-critical-percent: ${DEVICE_HEALTH_JVM_HEAP_CRITICAL_PERCENT:90}
+      storage-free-warning-percent: ${DEVICE_HEALTH_STORAGE_FREE_WARNING_PERCENT:15}
+      storage-free-critical-percent: ${DEVICE_HEALTH_STORAGE_FREE_CRITICAL_PERCENT:5}
+      battery-level-warning-percent: ${DEVICE_HEALTH_BATTERY_LEVEL_WARNING_PERCENT:20}
+      battery-level-critical-percent: ${DEVICE_HEALTH_BATTERY_LEVEL_CRITICAL_PERCENT:10}
+    audit:
+      directory: ${DEVICE_HEALTH_AUDIT_DIR:./device-health-audit}
+      initial-delay-ms: ${DEVICE_HEALTH_AUDIT_INITIAL_DELAY_MS:10000}
+      scan-interval-ms: ${DEVICE_HEALTH_AUDIT_SCAN_INTERVAL_MS:300000}
+      retention-days: ${DEVICE_HEALTH_AUDIT_RETENTION_DAYS:30}
+      max-size-bytes: ${DEVICE_HEALTH_AUDIT_MAX_SIZE_BYTES:5242880}

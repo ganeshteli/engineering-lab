@@ -25,6 +25,8 @@ JAR="$APP_HOME/app.jar"
 : "${JAVA_XMS:?Set JAVA_XMS in $APP_ENV}"
 : "${JAVA_XMX:?Set JAVA_XMX in $APP_ENV}"
 : "${JAVA_TMPDIR:?Set JAVA_TMPDIR in $APP_ENV}"
+DEVICE_HEALTH_AUDIT_DIR="${DEVICE_HEALTH_AUDIT_DIR:-$APP_HOME/device-health-audit}"
+export DEVICE_HEALTH_AUDIT_DIR
 if [[ ! -r "$JAR" ]]; then
   printf 'Application JAR not found: %s\n' "$JAR" >&2
   exit 1

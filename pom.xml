@@ -19,6 +19,7 @@
     <module>lab-core</module>
     <module>lab-security</module>
     <module>lab-gallery</module>
+    <module>device-health</module>
     <module>lab-app</module>
   </modules>
 

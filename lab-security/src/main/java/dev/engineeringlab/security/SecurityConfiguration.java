@@ -15,8 +15,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+import org.springframework.security.web.savedrequest.RequestCache;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableConfigurationProperties(LabSecurityProperties.class)
@@ -46,13 +47,18 @@ public class SecurityConfiguration {
     }
 
     @Bean
+    RequestCache requestCache() {
+        HttpSessionRequestCache requestCache = new HttpSessionRequestCache();
+        requestCache.setRequestMatcher(request -> !"true".equalsIgnoreCase(request.getHeader("HX-Request")));
+        return requestCache;
+    }
+
+    @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
                                              LabSecurityProperties properties,
                                              LoginHandlers handlers,
-                                             LoginLockFilter lockFilter) throws Exception {
-        HttpSessionRequestCache requestCache = new HttpSessionRequestCache();
-        requestCache.setRequestMatcher(request -> !"true".equalsIgnoreCase(request.getHeader("HX-Request")));
-
+                                             LoginLockFilter lockFilter,
+                                             RequestCache requestCache) throws Exception {
         http
                 .requestCache(cache -> cache.requestCache(requestCache))
                 .csrf(Customizer.withDefaults())

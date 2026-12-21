@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Device Health', ~{::main})}">
+<main>
+  <div class="page-heading">
+    <p class="eyebrow">DEVICE HEALTH</p>
+    <h1>Device health</h1>
+    <p>Runtime, storage, and battery information reported by this Termux device.</p>
+  </div>
+  <section class="section-heading">
+    <h2>Live metrics</h2>
+    <button class="button button-quiet" hx-get="/device-health/status" hx-target="#device-health-status" hx-swap="outerHTML">Refresh</button>
+  </section>
+  <div id="device-health-status" th:replace="~{fragments/device-health-status :: status}"></div>
+  <p class="device-health-note">Warning and Critical badges flag high battery temperature, low RAM, heap, storage, or battery level, unhealthy battery status, and recent log signals. Log monitoring shows filtered counts from Android's circular log buffers and the current Termux session; it does not save raw log lines. Disk-wear counters are not exposed by this device. Thresholds can be adjusted in <code>.env</code>. Battery temperature is from the battery sensor; Android does not expose CPU temperature through the basic Termux battery API. Device scheduling is planned for a future update.</p>
+</main>
+</html>

@@ -1,0 +1,6 @@
+.metric-card--warning{border-color:#d29a33;box-shadow:0 0 0 1px #d29a3340,var(--shadow)}
+.metric-card--critical{border-color:#cf4b4b;box-shadow:0 0 0 1px #cf4b4b50,var(--shadow)}
+.metric-alert{align-self:flex-start;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.metric-card--warning .metric-alert{background:#fff0cf;color:#815500}
+.metric-card--critical .metric-alert{background:#ffe0e0;color:#8f2020}
+@media(prefers-color-scheme:dark){.metric-card--warning .metric-alert{background:#493b1e;color:#ffd47d}.metric-card--critical .metric-alert{background:#4b2527;color:#ffaaaa}}

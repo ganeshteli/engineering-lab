@@ -24,11 +24,19 @@
     <div class="landing-features" aria-label="Available areas">
       <article>
         <span class="landing-feature-mark">01</span>
-        <div><strong>Gallery &amp; Files</strong><p>Photos, videos and documents</p></div>
+        <div>
+          <strong>Gallery &amp; Files</strong>
+          <p>Photos, videos and documents</p>
+          <a class="landing-feature-action" th:href="@{/gallery}">Open Gallery <span aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article>
         <span class="landing-feature-mark">02</span>
-        <div><strong>System Status</strong><p>Live memory, storage and uptime</p></div>
+        <div>
+          <strong>Device Health</strong>
+          <p>Live memory, storage and uptime</p>
+          <a class="landing-feature-action" th:href="@{/device-health}">View Device Health <span aria-hidden="true">→</span></a>
+        </div>
       </article>
     </div>
   </section>

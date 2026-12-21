@@ -15,8 +15,8 @@ fi
 : "${REMOTE_DIR:?Set REMOTE_DIR in $ENV_FILE}"
 : "${HEALTH_WAIT_ATTEMPTS:?Set HEALTH_WAIT_ATTEMPTS in $ENV_FILE}"
 : "${HEALTH_INTERVAL_SECONDS:?Set HEALTH_INTERVAL_SECONDS in $ENV_FILE}"
-: "${APP_HEALTH_PORT:?Set APP_HEALTH_PORT in $ENV_FILE}"
-: "${APP_HEALTH_ADDRESS:?Set APP_HEALTH_ADDRESS in $ENV_FILE}"
+: "${SERVER_PORT:?Set SERVER_PORT in $ENV_FILE}"
+: "${SERVER_ADDRESS:?Set SERVER_ADDRESS in $ENV_FILE}"
 
 JAR="$ROOT_DIR/lab-app/target/engineering-lab.jar"
 START_SCRIPT="$ROOT_DIR/scripts/start-app.sh"
@@ -49,7 +49,7 @@ ssh -p "$SSH_PORT" "$PHONE_USER@$PHONE_HOST" \
 printf 'Waiting for Spring Boot to start...\n'
 for ((attempt=1; attempt<=HEALTH_WAIT_ATTEMPTS; attempt++)); do
   if ssh -p "$SSH_PORT" "$PHONE_USER@$PHONE_HOST" \
-    "curl --fail --silent 'http://${APP_HEALTH_ADDRESS}:${APP_HEALTH_PORT}/health'"; then
+    "curl --fail --silent 'http://${SERVER_ADDRESS}:${SERVER_PORT}/health'"; then
     printf '\nDeployment healthy (attempt %d/%d).\n' "$attempt" "$HEALTH_WAIT_ATTEMPTS"
     exit 0
   fi
